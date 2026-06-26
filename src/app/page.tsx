@@ -37,9 +37,10 @@ const Home = () => {
             },
             fetchPolicy: "network-only"
         }).then(res=>{
+             const start = page%2 === 1 ? 0 : 10;
             if(res.data && res.data.characters){
-                setCharacters(res.data.characters.results);
-                setTotalPages(res.data.characters.info.pages);
+                setCharacters(res.data.characters.results.slice(start, start+20));
+                setTotalPages(Math.ceil(res.data.characters.info.count/20));
             }else{
                 setCharacters([]);
                 setTotalPages(1);
